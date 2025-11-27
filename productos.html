@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Productos | Filtrantes Naturales de Hoja de Guanábana</title>
+  <link rel="icon" href="img/logo.jpeg" type="image/x-icon">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir al contenido</a>
+  <header>
+    <div class="logo-contenedor">
+      <img src="img/logo.jpeg" alt="Logo" class="logo" loading="lazy" width="64" height="64">
+      <h1>Filtrantes Naturales de Hoja de Guanábana</h1>
+    </div>
+
+    <button id="menuToggle" class="menu-toggle" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+
+    <nav id="mainNav" class="main-nav" aria-hidden="true">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="historia.html">Historia</a></li>
+        <li><a href="beneficios.html">Beneficios</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="carrito.html">Carrito 🛒 (<span id="cartCount">0</span>)</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+    <div id="navOverlay" class="nav-overlay" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" class="main-content">
+    <section id="productos">
+      <h2>Nuestros productos</h2>
+
+      <div class="productos-grid">
+        <article class="card">
+          <img src="img/Filtrante Caja.png" alt="Filtrante de hoja de guanábana - caja" loading="lazy" width="600" height="600">
+          <h3>Filtrante de Hoja de Guanábana</h3>
+          <p class="desc">Caja de 20 Und. — 100% natural.</p>
+          <p class="precio">S/ 20.00</p>
+          <button class="agregar" onclick="agregarCarrito('Filtrante de Hoja de Guanábana - caja', 20)">Agregar al Carrito</button>
+        </article>
+        <article class="card">
+          <img src="img/Filtrante Sobre1.png" alt="01 sobre de filtrante de hoja de guanábana" loading="lazy" width="600" height="600">
+          <h3>Filtrante de Hoja de Guanábana</h3>
+          <p class="desc">Sobre de 10 Und. - 100 % natural.</p>
+          <p class="precio">S/ 15.00</p>
+          <button class="agregar" onclick="agregarCarrito('Filtrante de Hoja de Guanábana - sobre', 15)">Agregar al Carrito</button>
+        </article>
+        <article class="card">
+          <img src="img/Combo Bienestar.png" alt="Combo Bienestar" loading="lazy" width="600" height="600">
+          <h3>Combo Bienestar</h3>
+          <p class="desc">01 Caja + 01 sobre — Selección especial.</p>
+          <p class="precio">S/ 30.00</p> 
+          <button class="agregar" onclick="agregarCarrito('Combo Bienestar', 30)">Agregar al Carrito</button>
+        </article>
+
+        <article class="card">
+          <img src="img/3 Sobres Filtrantes.png" alt="Pack familiar" loading="lazy" width="600" height="600">
+          <h3>Pack Familiar</h3>
+          <p class="desc">3 sobres de filtrante — máximo ahorro.</p>
+          <p class="precio">S/ 40.00</p>
+          <button class="agregar" onclick="agregarCarrito('Pack Familiar', 40)">Agregar al Carrito</button>
+        </article>
+
+        <article class="card">
+          <img src="img/5 Sobres Filtrantes.png" alt="Combo Premium" loading="lazy" width="600" height="600">
+          <h3>Filtrante - Combo Premium</h3>
+          <p class="desc">05 Sobres — Certificación orgánica.</p>
+          <p class="precio">S/ 60.00</p>
+          <button class="agregar" onclick="agregarCarrito('Combo Premium', 60)">Agregar al Carrito</button>
+        </article>
+
+        <article class="card">
+          <img src="img/Edición Especial.png" alt="Edición especial" loading="lazy" width="600" height="600">
+          <h3>Edición Especial</h3>
+          <p class="desc">1 caja +03 Sobres + taza de regalo incluida.</p>
+          <p class="precio">S/ 60.00</p>
+          <button class="agregar" onclick="agregarCarrito('Edición Especial', 60)">Agregar al Carrito</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="footer-lema">“Salud y bienestar en cada taza”</p>
+    <p>© 2025 Filtrantes Naturales de Hoja de Guanábana | Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>

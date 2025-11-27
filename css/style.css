@@ -1,0 +1,808 @@
+/* ============================
+   STYLE.CSS - Tema: Verde oscuro 
+   ============================ */
+
+/* RESET / BASE */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #f5f7f6;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-top: 140px;
+  /* espacio para header fijo */
+  padding-bottom: 0px;
+  /* espacio para footer fijo */
+}
+
+/* Tipografía fluida (ajusta tamaños entre móvil y desktop) */
+html { font-size: 16px; }
+@media (min-width: 420px) { html { font-size: 16.5px; } }
+@media (min-width: 900px) { html { font-size: 17px; } }
+@media (min-width: 1400px) { html { font-size: 18px; } }
+
+body { /* usar rems relativos a html */ }
+
+h1 { font-size: clamp(1.25rem, 1.4rem + 1vw, 2.0rem); }
+h2 { font-size: clamp(1.25rem, 1.2rem + 1vw, 1.75rem); }
+h3 { font-size: clamp(1rem, 0.9rem + 1vw, 1.25rem); }
+
+/* Layout máximo para pantallas muy grandes */
+@media (min-width: 1400px) {
+  .main-content { max-width: 1400px; padding: 36px; }
+  header { padding: 18px 28px; }
+  header h1 { font-size: 28px; }
+}
+
+/* Header / nav adjustments for desktop */
+@media (min-width: 1100px) {
+  header { align-items: center; }
+  nav ul { gap: 20px; }
+  nav a { padding: 10px 14px; font-size: 15px; }
+}
+
+/* Skip-to-content link (visible on focus for keyboard users) */
+.skip-link{
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 8px 12px;
+  background: #174d14;
+  color: #fff;
+  border-radius: 6px;
+  z-index: 2000;
+  transform: translateY(-100%);
+  transition: transform .15s ease;
+}
+.skip-link:focus{ transform: translateY(0); outline: none; }
+
+/* HEADER */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: linear-gradient(90deg, #1b5e20 0%, #2e7d32 100%);
+  /* verde oscuro profesional */
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ----- Toggle (hamburguesa) para móviles ----- */
+.menu-toggle{
+  display: none; /* visible en pantallas pequeñas más abajo */
+  background: transparent;
+  border: none;
+  color: #fff;
+  padding: 6px;
+  margin-left: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+.menu-toggle:focus{ outline: 2px solid rgba(255,255,255,0.35); }
+.menu-toggle .bar{
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  margin: 3px 0;
+  transition: transform .2s ease, opacity .15s ease;
+}
+
+/* estado abierto (animación a X) */
+.menu-toggle[aria-expanded="true"] .bar:nth-child(1){ transform: translateY(6px) rotate(45deg);} 
+.menu-toggle[aria-expanded="true"] .bar:nth-child(2){ opacity: 0; transform: scaleX(.2);} 
+.menu-toggle[aria-expanded="true"] .bar:nth-child(3){ transform: translateY(-6px) rotate(-45deg);} 
+
+.logo-contenedor {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* NAV */
+nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  list-style: none;
+  padding: 10px 0 0 0;
+  margin: 0;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: transform .15s ease, background .15s ease;
+  position: relative;
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Estilo para el enlace activo (página actual) */
+nav a.active {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+  animation: pulso 2s ease-in-out infinite;
+}
+
+@keyframes pulso {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.35);
+  }
+}
+
+/* MAIN CONTENT */
+.main-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  flex: 1; /* Ocupa el espacio disponible y empuja el footer al fondo */
+}
+
+/* Overlay para menu móvil (animación suave y menos costosa) */
+.nav-overlay{
+  position: fixed;
+  inset: 0; /* top/right/bottom/left 0 */
+  background: rgba(0,0,0,0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+  z-index: 990; /* por debajo del header (1000) pero encima del contenido */
+  will-change: opacity;
+}
+.nav-overlay.open{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Mejorar rendimiento: usar transform + opacity para el nav
+   en lugar de max-height. will-change ayuda en navegadores modernos. */
+.main-nav{
+  display: block; /* siempre block para consistencia */
+  transform-origin: top center;
+  transform: translateY(-8px) scaleY(.98);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform .28s cubic-bezier(.2,.9,.25,1), opacity .22s ease, visibility .22s;
+  will-change: transform, opacity;
+}
+.main-nav.open{
+  transform: translateY(0) scaleY(1);
+  opacity: 1;
+  visibility: visible;
+}
+
+/* En pantallas grandes el menu debe mostrarse siempre como inline (visible) */
+@media (min-width: 901px) {
+  .main-nav{ transform: none; opacity: 1; visibility: visible; }
+  .nav-overlay{ display: none; }
+}
+
+/* evitar repaints costosos en animaciones para usuarios con preferencia reducida */
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle .bar,
+  .main-nav,
+  .nav-overlay{
+    transition: none !important;
+  }
+}
+
+/* Bloqueo de scroll cuando el menú está abierto */
+body.no-scroll{
+  overflow: hidden;
+  /* evitar touch-action none porque puede bloquear interacciones táctiles en algunos navegadores
+     y causar que los enlaces no respondan en móviles; solo bloqueamos scroll usando overflow. */
+}
+
+/* Asegurar que el nav reciba eventos cuando está abierto */
+.main-nav{ pointer-events: none; }
+.main-nav.open{ pointer-events: auto; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(90deg, rgba(43, 100, 43, 0.09), rgba(46, 125, 50, 0.06));
+  border-radius: 10px;
+  text-align: center;
+  padding: 40px 20px;
+  margin-bottom: 18px;
+}
+
+/* Hero layout: en pantallas grandes usar dos columnas (texto + visual) */
+@media (min-width: 900px) {
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 20px;
+    align-items: center;
+    text-align: left;
+  }
+
+  .hero .hero-visual {
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(35,75,40,0.1), rgba(46,125,50,0.05));
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero h2 { font-size: 34px; }
+}
+
+.hero h2 {
+  color: #114d1a;
+  margin: 0 0 10px 0;
+  font-size: 28px;
+}
+
+.hero p {
+  margin: 0 0 18px 0;
+  color: #234b2a;
+}
+
+.boton {
+  display: inline-block;
+  background: #174d14;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: #0f3a0f;
+  transform: translateY(-2px);
+}
+
+/* INTRO & SECTIONS */
+section {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.intro p {
+  margin-top: 10px;
+}
+
+/* PRODUCT CARDS */
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+}
+
+/* For wide desktop, ensure 3 columns if space allows */
+@media (min-width: 1200px) {
+  .productos-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px; /* competir espacio más compacto */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px; /* separaciones más pequeñas y consistentes */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: contain;
+  background: #fff;
+  padding: 6px; /* menos padding para acercar contenido */
+  margin-bottom: 6px; /* espacio reducido entre imagen y títulos */
+  border-radius: 8px;
+  display: block;
+}
+
+.card h3 {
+  margin: 6px 0 4px 0; /* reduce vertical spacing */
+  font-size: 18px;
+  color: #133d12;
+}
+
+.card .desc {
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.precio {
+  color: #0e5b1a;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.agregar,
+.boton-sec {
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.agregar:hover,
+.boton-sec:hover {
+  background: #1b5e20
+}
+
+/* BENEFICIOS LIST */
+.beneficios-list {
+  list-style: disc;
+  padding-left: 18px;
+  color: #234b2a;
+}
+
+.nota {
+  color: #666;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+/* CARRITO */
+.lista-carrito {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.item-carrito {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fafafa;
+  border: 1px solid #eee;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item-info strong {
+  color: #133d12;
+}
+
+.item-actions button {
+  background: transparent;
+  color: #c62828;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.carrito-total {
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* FORM */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 600px;
+}
+
+input,
+textarea {
+  padding: 10px;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+button[type="submit"] {
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* FOOTER (fijo visualmente al fondo por el padding-bottom del body) */
+footer {
+  background: #030303;
+  color: #fff;
+  text-align: center;
+  padding: 18px 0 10px 0;
+  font-size: 1em;
+  margin-top: 40px;
+  letter-spacing: 1px;
+}
+
+.footer-lema {
+  font-style: italic;
+  margin: 0 0 2px 0;
+}
+
+/* ============================
+   RESPONSIVE DESIGN
+   ============================ */
+
+/* Tablets y pantallas medianas (hasta 900px) */
+@media (max-width: 900px) {
+  body {
+    padding-top: 120px;
+  }
+
+  header {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .logo-contenedor {
+    justify-content: center;
+    width: 100%;
+  }
+
+  header h1 {
+    font-size: 18px;
+    text-align: center;
+  }
+
+  nav ul {
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 0;
+  }
+
+  /* mostrar toggle también en tablets para reducir altura del header si se desea */
+  .menu-toggle{ display: inline-flex; }
+
+  nav a {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  .productos-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+  }
+
+  .hero h2 {
+    font-size: 24px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+}
+
+/* Móviles (hasta 600px) */
+@media (max-width: 600px) {
+  /* Reducir sombras costosos en móviles */
+  .card, section, .hero { box-shadow: none; }
+  body {
+    padding-top: 180px;
+    font-size: 15px;
+  }
+
+  header {
+    padding: 8px;
+  }
+
+  .logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .logo-contenedor {
+    gap: 8px;
+  }
+
+  header h1 {
+    font-size: 15px;
+  }
+
+  /* Menú responsive para móviles: oculto por defecto, se abre con la clase .open */
+  .menu-toggle{ display: inline-flex; }
+
+  /* oculta el nav por defecto para ahorrar espacio; se muestra cuando .open */
+  .main-nav{ display: block; max-height: 0; overflow: hidden; transition: max-height .28s ease, opacity .28s ease; opacity: 0; }
+  .main-nav.open{ max-height: 1200px; opacity: 1; }
+
+  /* Lista dentro del nav (cuando abierto tiene fotografía vertical)
+     Mantener estilo column dentro del ul */
+  .main-nav ul {
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    padding: 8px 0; /* espacio interno */
+  }
+
+  nav li {
+    width: 100%;
+  }
+
+  nav a {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .main-content {
+    padding: 15px;
+  }
+
+  /* Hero section */
+  .hero {
+    padding: 25px 15px;
+    margin-bottom: 15px;
+  }
+
+  /* (móvil) Reducir sombras y efectos costosos en móviles para mejorar performance */
+
+  .hero h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .hero p {
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+
+  .boton {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  /* Secciones */
+  section {
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+
+  section h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  /* Grid de productos */
+  .productos-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .card h3 {
+    font-size: 16px;
+  }
+
+  .card .desc {
+    font-size: 13px;
+  }
+
+  .precio {
+    font-size: 18px;
+  }
+
+  .card img {
+    padding: 8px;
+  }
+
+  .agregar,
+  .boton-sec {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  /* Carrito */
+  .item-carrito {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .item-info {
+    width: 100%;
+  }
+
+  .item-actions {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .carrito-total {
+    padding: 15px;
+  }
+
+  .carrito-total #totalText {
+    font-size: 20px;
+  }
+
+  .carrito-acciones {
+    flex-direction: column;
+  }
+
+  .carrito-acciones button {
+    width: 100%;
+  }
+
+  /* Formularios */
+  form {
+    max-width: 100%;
+  }
+
+  input,
+  textarea {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  /* Footer */
+  footer {
+    font-size: 13px;
+    padding: 15px 10px 8px 10px;
+  }
+
+  .footer-lema {
+    font-size: 14px;
+  }
+}
+
+/* Móviles pequeños (hasta 380px) */
+@media (max-width: 380px) {
+  body {
+    padding-top: 200px;
+  }
+
+  header h1 {
+    font-size: 13px;
+  }
+
+  .logo {
+    width: 45px;
+    height: 45px;
+  }
+
+  nav a {
+    font-size: 13px;
+    padding: 6px;
+  }
+
+  .hero h2 {
+    font-size: 18px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .main-content {
+    padding: 10px;
+  }
+
+  section {
+    padding: 12px;
+  }
+
+  .card h3 {
+    font-size: 15px;
+  }
+
+  .precio {
+    font-size: 16px;
+  }
+
+  .btn-cantidad {
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+  }
+}
+.footer-social {
+    text-align: center;
+    padding: 25px 0;
+    background: #f1f8f1; /* Fondo suave */
+    border-radius: 8px;
+    margin: 20px auto;
+    width: 90%;
+}
+
+.footer-social h3 {
+    font-size: 20px;
+    font-weight: bold;
+    color: #2f6d2f;
+    margin-bottom: 10px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-links img {
+    width: 38px;
+    transition: 0.3s;
+}
+
+.social-links img:hover {
+    transform: scale(1.15);
+}

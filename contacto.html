@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contacto | Filtrantes Naturales de Hoja de Guanábana</title>
+  <link rel="icon" href="img/logo.jpeg" type="image/x-icon">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir al contenido</a>
+  <header>
+    <div class="logo-contenedor">
+      <img src="img/logo.jpeg" alt="Logo" class="logo" loading="lazy" width="64" height="64">
+      <h1>Contacto</h1>
+    </div>
+
+    <button id="menuToggle" class="menu-toggle" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+
+    <nav id="mainNav" class="main-nav" aria-hidden="true">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="historia.html">Historia</a></li>
+        <li><a href="beneficios.html">Beneficios</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="carrito.html">Carrito 🛒 (<span id="cartCount">0</span>)</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+    <div id="navOverlay" class="nav-overlay" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" class="main-content">
+    <section>
+      <h2>Escríbenos</h2>
+      <p>¿Tienes alguna pregunta? Déjanos tu mensaje y te responderemos a la brevedad.</p>
+
+      <form id="contactForm">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" required>
+
+        <label for="email">Correo</label>
+        <input id="email" type="email" required>
+
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" rows="4" required></textarea>
+
+        <button type="submit" class="boton">Enviar</button>
+      </form>
+    </section>
+
+    <!-- redes Sociales -->
+
+        <div class="footer-social">
+    <h3>Síguenos</h3>
+    <div class="social-links">
+        <a href="https://facebook.com/" target="_blank">
+            <img src="img/facebook.png" alt="Facebook" loading="lazy">
+        </a>
+        <a href="https://instagram.com/" target="_blank">
+            <img src="img/instagram.png" alt="Instagram" loading="lazy">
+        </a>
+        <a href="https://tiktok.com/" target="_blank">
+            <img src="img/tiktok.png" alt="TikTok" loading="lazy">
+        </a>
+        <a href="https://youtube.com/" target="_blank">
+            <img src="img/youtube.png" alt="YouTube" loading="lazy">
+        </a>
+        <a href="https://wa.me/964003041" target="_blank">
+            <img src="img/whatsapp.png" alt="whatsapp" loading="lazy">
+        </a>
+    </div>
+</div>
+<!-- fin redes sociales -->
+  </main>
+
+  <footer>
+    <p class="footer-lema">“Salud y bienestar en cada taza”</p>
+    <p>© 2025 Filtrantes Naturales de Hoja de Guanábana | Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>
